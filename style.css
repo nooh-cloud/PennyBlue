@@ -1,0 +1,32 @@
+body {
+	font-family: sans-serif;
+	background-color: #f0f4ff;
+	
+	}
+
+form {
+	padding: 20px;
+	background-color: white;
+	max-width: 400px;
+	border-radius: 8px;
+}
+
+input, select, textarea {
+	margin: 6px 0;
+	padding: 6px;
+
+} 
+
+label {
+	display: inline-block;
+	margin-bottom: 4px;
+}
+
+input[type="text"], input[type="number"], input[type="date"] {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 8px;
+	border: 1px solid #cc;
+	border-radius: 4px;
+}
+
