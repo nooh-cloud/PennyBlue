@@ -13,4 +13,11 @@ form.addEventListener("submit", function (event) {
 	const expense = { date: date, amount: amount, category: category, note: note  };
 	expenses.push(expense);
 	console.log(expenses);
+
+	const list = document.getElementById("expense-list");
+
+	const li = document.createElement("li");
+	li.textContent = expense.amount + " - " + expense.category;
+
+	list.appendChild(li);
 });
