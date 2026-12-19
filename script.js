@@ -6,6 +6,10 @@ form.addEventListener("submit", function (event) {
 
 	const date = document.getElementById("date").value;
 	const amount = document.getElementById("amount").value;
+	if (amount === ""){
+		alert("please enter an amount");
+		return;
+	}
 	const note = document.getElementById("note").value;
 	const checked = document.querySelector('input[name="category"]:checked');
 	const category = checked ? checked.value : "none";
@@ -20,6 +24,7 @@ form.addEventListener("submit", function (event) {
 	li.textContent = expense.amount + " - " + expense.category;
 
 	list.appendChild(li);
+	form.reset();
 
 	let total = 0;
 	for (const item of expenses) {
