@@ -20,4 +20,10 @@ form.addEventListener("submit", function (event) {
 	li.textContent = expense.amount + " - " + expense.category;
 
 	list.appendChild(li);
+
+	let total = 0;
+	for (const item of expenses) {
+		total = total + Number(item.amount);
+	}
+	document.getElementById("total").textContent = total;
 });
