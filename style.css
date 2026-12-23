@@ -42,3 +42,18 @@ input[type="text"], input[type="number"], input[type="date"] {
 	border-radius: 4px;
 }
 
+main {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 24px;
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 24px;
+}
+
+@media (min-width: 768px) {
+	main {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
