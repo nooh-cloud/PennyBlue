@@ -1,4 +1,5 @@
-const expenses = [];              
+const saved = localStorage.getItem("pennyblue-expenses");
+const expenses = saved ? JSON.parse(saved) : [];
 const form = document.querySelector("form");
 
 form.addEventListener("submit", function (event) {
@@ -16,19 +17,28 @@ form.addEventListener("submit", function (event) {
 
 	const expense = { date: date, amount: amount, category: category, note: note  };
 	expenses.push(expense);
+	localStorage.setItem("pennyblue-expenses", JSON.stringify(expenses));
+	render();
 	console.log(expenses);
-
-	const list = document.getElementById("expense-list");
-
-	const li = document.createElement("li");
-	li.textContent = expense.amount + " - " + expense.category;
-
-	list.appendChild(li);
 	form.reset();
 
+
+});
+
+render();
+
+
+function render() {
+	const list = document.getElementById("expense-list");
+	list.innerHTML = "";
 	let total = 0;
+
 	for (const item of expenses) {
+		const li = document.createElement("li");
+		li.textContent = item.amount + " - " + item.category;
+		list.appendChild(li);
 		total = total + Number(item.amount);
 	}
+
 	document.getElementById("total").textContent = total;
-});
+}
