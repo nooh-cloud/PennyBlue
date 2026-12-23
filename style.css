@@ -79,6 +79,22 @@ button:hover {
 	align-items: centre;
 }
 
+input[type="date"] {
+	-webkit-appearance: none;
+	appearance: none;
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	padding: 8px;
+	font-size: 16px;
+	font-family: inherit;
+	text-align: left;
+	color: var(--text);
+	background-color: #ffffff;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+}
+
 @media (min-width: 768px) {
 	main {
 		grid-template-columns: 1fr 1fr;
