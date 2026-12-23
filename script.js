@@ -33,12 +33,22 @@ function render() {
 	list.innerHTML = "";
 	let total = 0;
 
-	for (const item of expenses) {
+	expenses.forEach(function (item, index){
 		const li = document.createElement("li");
-		li.textContent = item.amount + " - " + item.category;
-		list.appendChild(li);
-		total = total + Number(item.amount);
-	}
+		li.textContent = item.amount + " - " + item.category + " ";
+
+		const button = document.createElement("button");
+		button.textContent = "Delete";
+		button.addEventListener("click", function () {
+			expenses.splice(index, 1);
+			localStorage.setItem("pennyblue-expenses", JSON.stringify(expenses));
+			render();
+		});
+
+	li.appendChild(button);
+	list.appendChild(li);
+	total = total + Number(item.amount);
+	});
 
 	document.getElementById("total").textContent = total;
 }
