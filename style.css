@@ -107,6 +107,14 @@ ul li {
 	border-radius: var(--raadius);
 }
 
+input:focus,
+select:focus,
+textarea:focus {
+	outline: none;
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px rgba(29, 92, 230, 0.25);
+}
+
 @media (min-width: 768px) {
 	main {
 		grid-template-columns: 1fr 1fr;
