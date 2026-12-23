@@ -64,6 +64,21 @@ button:hover {
 	opacity: 0.85;
 }
 
+#expense-list {
+	list-style: none;
+	padding: 0;
+}
+
+#expense-list li {
+	background-color: #1c1f28;
+	padding: 12px 16px;
+	margin-bottom: 10px;
+	border-radius: var(--radius);
+	display: flex;
+	justify-content: space-between;
+	align-items: centre;
+}
+
 @media (min-width: 768px) {
 	main {
 		grid-template-columns: 1fr 1fr;
