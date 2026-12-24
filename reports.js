@@ -2,20 +2,6 @@ const saved = localStorage.getItem("pennyblue-expenses");
 const expenses = saved ? JSON.parse(saved) : [];
 
 
-const totals = {};
-
-for (const item of expenses) {
-	const month = item.date.slice(0, 7);
-	totals[month] = (totals[month] || 0) + Number(item.amount);
-	}
-
-const list = document.getElementById("monthly-list");
-for (const month of Object.keys(totals)) {
-	const li = document.createElement("li");
-	li.textContent = month + ": " + totals[month];
-	list.appendChild(li);
-
-}
 
 function getWeekKey(dateText) {
 	const date = new Date(dateText);
@@ -28,12 +14,14 @@ function getWeekKey(dateText) {
 
 const monthlyTotals = {};
 for (const item of expenses) {
+	if (!item.date) continue;
 	const  month = item.date.slice(0, 7);
 		monthlyTotals[month] = (monthlyTotals[month] || 0) + Number(item.amount);
 }
 
 const weeklyTotals = {};
 for (const item of expenses) {
+	if (!item.date) continue;
 	const week = getWeekKey(item.date);
 	weeklyTotals[week] = (weeklyTotals[week] || 0) + Number(item.amount);
 }
